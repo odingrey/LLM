@@ -1,0 +1,11 @@
+{
+  "always_on": [],
+  "tasks": {
+    "coding/code-generation: Writing, scaffolding, linting, or reviewing Go scripts and packages": "skills/coding/code-generation/primary/SKILL.md",
+    "coding/engineering-workflow: Executing project plan tasks, Git branching, TDD, and code reviews": "skills/coding/engineering-workflow/primary/SKILL.md",
+    "coding/planning: Designing architecture, breaking projects into phases, and scaffolding project docs": "skills/coding/planning/primary/SKILL.md",
+    "meta/skill-management: Toggling skills, promoting alternatives to primary, managing categories, or running the skill dashboard": "skills/meta/skill-management/primary/SKILL.md",
+    "meta/skill-writing: Creating, authoring, scaffolding, or auditing LLM skills": "skills/meta/skill-writing/primary/SKILL.md",
+    "writing/documentation: Writing human-readable docs, READMEs, or code comments": "skills/writing/documentation/primary/SKILL.md"
+  }
+}

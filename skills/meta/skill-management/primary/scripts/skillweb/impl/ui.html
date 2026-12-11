@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LLM2 Skill Manager</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182133;
+      --surface-3: #1e293b;
+      --border: #263248;
+      --text: #e6edf7;
+      --muted: #8fa1bc;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(circle at top right, #141e33 0%, var(--bg) 48%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .stat-badge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .stat-badge strong { color: var(--text); font-weight: 600; }
+    .stat-badge.ab-active { border-color: rgba(251, 191, 36, 0.45); background: var(--amber-soft); color: var(--amber); }
+    .stat-badge.ab-active strong { color: var(--amber); }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 13px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    button:hover { background: var(--surface-3); border-color: #3a4b69; }
+    button.btn-accent {
+      background: var(--accent-soft);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+    }
+    button.btn-accent:hover { background: rgba(56, 189, 248, 0.22); }
+    button.btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+    section { margin-bottom: 34px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .empty-state {
+      padding: 22px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .empty-state code {
+      font-family: var(--mono);
+      color: var(--accent);
+      background: var(--surface-2);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    .category-block { margin-bottom: 24px; }
+    .category-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: capitalize;
+    }
+    .sub-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .sub-card-head {
+      padding: 14px 18px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .sub-name { font-weight: 600; font-size: 0.98rem; }
+    .sub-task { color: var(--muted); font-size: 0.86rem; margin-top: 2px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .pill-primary { background: var(--green-soft); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.35); }
+    .pill-ab { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.35); }
+    .pill-tag { background: var(--surface-3); color: var(--muted); border: 1px solid var(--border); }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .row:last-child { border-bottom: none; }
+    .row.is-active { background: rgba(56, 189, 248, 0.05); }
+    .row-main { flex: 1 1 320px; min-width: 0; }
+    .row-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+    .row-desc {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+      word-break: break-word;
+    }
+    .row-hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .row-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #334155;
+      border-radius: 999px;
+      transition: background 0.18s ease;
+      cursor: pointer;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      top: 3px;
+      background: #f8fafc;
+      border-radius: 50%;
+      transition: transform 0.18s ease;
+    }
+    .switch input:checked + .slider { background: var(--green); }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+    .switch input:disabled + .slider { opacity: 0.55; cursor: not-allowed; }
+    .switch.ab-switch input:checked + .slider { background: var(--amber); }
+    footer {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.72);
+      display: none;
+      justify-content: flex-end;
+      z-index: 40;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: min(760px, 95vw);
+      height: 100%;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.55);
+    }
+    .drawer-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-2);
+    }
+    .drawer-path {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--accent);
+      word-break: break-all;
+    }
+    .drawer-actions { display: flex; gap: 8px; flex-shrink: 0; }
+    .drawer-body {
+      padding: 20px;
+      overflow: auto;
+      flex: 1;
+    }
+    .drawer-body pre {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text);
+    }
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.error { border-color: rgba(248, 113, 113, 0.5); background: #2a141a; color: var(--danger); }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <h1>LLM2 Skill Manager</h1>
+        <p>Toggle active skills in <code>skills.json</code> and inspect instructions read-only.</p>
+      </div>
+      <div class="header-actions">
+        <button id="view-manifest-btn" class="btn-accent" type="button">View skills.json</button>
+        <button id="refresh-btn" type="button">Refresh</button>
+      </div>
+    </header>
+
+    <div class="stats" id="stats-bar"></div>
+
+    <section>
+      <div class="section-head">
+        <h2>Always-On Skills</h2>
+      </div>
+      <div class="card" id="always-on-list"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>On-Demand Skills</h2>
+      </div>
+      <div id="categories-list"></div>
+    </section>
+
+    <footer>
+      Browser dashboard performs toggle and read-only inspection only. To author skills, manage categories, or promote a winning alternative to <code>primary</code>, use the <code>skill-manager</code> skill or CLI.
+    </footer>
+  </div>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-path">
+    <div class="drawer">
+      <div class="drawer-head">
+        <div class="drawer-path" id="drawer-path"></div>
+        <div class="drawer-actions">
+          <button id="copy-path-btn" class="btn-sm" type="button">Copy Path</button>
+          <button id="close-drawer-btn" class="btn-sm" type="button">Close</button>
+        </div>
+      </div>
+      <div class="drawer-body">
+        <pre id="drawer-content"></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    let currentState = null;
+    let currentDrawerPath = "";
+    let toastTimer = null;
+
+    function showToast(msg, isError) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = "toast show" + (isError ? " error" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.className = "toast"; }, 2600);
+    }
+
+    async function apiFetch(url, opts) {
+      const res = await fetch(url, opts);
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || ("Request failed (" + res.status + ")"));
+      }
+      return data;
+    }
+
+    async function loadState() {
+      try {
+        currentState = await apiFetch("/api/state");
+        render(currentState);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function sendToggle(payload, label) {
+      try {
+        currentState = await apiFetch("/api/toggle", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        render(currentState);
+        showToast(label, false);
+      } catch (err) {
+        showToast(err.message, true);
+        if (currentState) render(currentState);
+      }
+    }
+
+    async function openFile(relPath) {
+      try {
+        const data = await apiFetch("/api/file?path=" + encodeURIComponent(relPath));
+        currentDrawerPath = data.path;
+        document.getElementById("drawer-path").textContent = data.path;
+        document.getElementById("drawer-content").textContent = data.content;
+        document.getElementById("drawer-backdrop").classList.add("open");
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    function closeDrawer() {
+      document.getElementById("drawer-backdrop").classList.remove("open");
+    }
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    function render(state) {
+      renderStats(state);
+      renderAlwaysOn(state.always_on || []);
+      renderCategories(state.categories || []);
+    }
+
+    function renderStats(state) {
+      const alwaysOn = state.always_on || [];
+      const activeAlways = alwaysOn.filter(s => s.enabled).length;
+      const cats = state.categories || [];
+      let subCount = 0;
+      let abCount = 0;
+      cats.forEach(c => {
+        (c.subcategories || []).forEach(sub => {
+          subCount++;
+          if (sub.active_variant && sub.active_variant !== "primary") abCount++;
+        });
+      });
+      const bar = document.getElementById("stats-bar");
+      bar.innerHTML = "";
+      bar.appendChild(makeStat("Always-On Active", activeAlways + " / " + alwaysOn.length, ""));
+      bar.appendChild(makeStat("Categories / Subcategories", cats.length + " / " + subCount, ""));
+      bar.appendChild(makeStat("Active A/B Tests", String(abCount), abCount > 0 ? "ab-active" : ""));
+    }
+
+    function makeStat(label, value, extraClass) {
+      const badge = el("div", "stat-badge " + extraClass);
+      badge.appendChild(el("span", "", label + ":"));
+      badge.appendChild(el("strong", "", value));
+      return badge;
+    }
+
+    function renderAlwaysOn(skills) {
+      const container = document.getElementById("always-on-list");
+      container.innerHTML = "";
+      if (skills.length === 0) {
+        const empty = el("div", "empty-state");
+        empty.appendChild(document.createTextNode("No always-on skills installed yet. Add a skill under "));
+        empty.appendChild(el("code", "", "skills/<name>/SKILL.md"));
+        empty.appendChild(document.createTextNode(" to toggle it here."));
+        container.appendChild(empty);
+        return;
+      }
+      skills.forEach(skill => {
+        const row = el("div", "row" + (skill.enabled ? " is-active" : ""));
+        const main = el("div", "row-main");
+        const title = el("div", "row-title");
+        title.appendChild(el("span", "", skill.name));
+        title.appendChild(el("span", "pill " + (skill.enabled ? "pill-primary" : "pill-tag"), skill.enabled ? "Enabled" : "Disabled"));
+        main.appendChild(title);
+        main.appendChild(el("p", "row-desc", skill.description || skill.path));
+
+        const controls = el("div", "row-controls");
+        const previewBtn = el("button", "btn-sm", "Preview");
+        previewBtn.type = "button";
+        previewBtn.addEventListener("click", () => openFile(skill.path));
+        controls.appendChild(previewBtn);
+
+        const sw = makeSwitch(skill.enabled, false, false, checked => {
+          sendToggle(
+            { scope: "always-on", name: skill.name, enabled: checked },
+            (checked ? "Enabled " : "Disabled ") + skill.name
+          );
+        });
+        controls.appendChild(sw);
+        row.appendChild(main);
+        row.appendChild(controls);
+        container.appendChild(row);
+      });
+    }
+
+    function renderCategories(categories) {
+      const container = document.getElementById("categories-list");
+      container.innerHTML = "";
+      if (categories.length === 0) {
+        const card = el("div", "card");
+        const empty = el("div", "empty-state");
+        empty.appendChild(document.createTextNode("No on-demand categories discovered under "));
+        empty.appendChild(el("code", "", "skills/<category>/<subcategory>/"));
+        empty.appendChild(document.createTextNode("."));
+        card.appendChild(empty);
+        container.appendChild(card);
+        return;
+      }
+      categories.forEach(cat => {
+        const block = el("div", "category-block");
+        block.appendChild(el("h3", "category-title", cat.name));
+        const grid = el("div", "sub-grid");
+        (cat.subcategories || []).forEach(sub => grid.appendChild(renderSubcategory(cat.name, sub)));
+        block.appendChild(grid);
+        container.appendChild(block);
+      });
+    }
+
+    function renderSubcategory(catName, sub) {
+      const card = el("div", "card");
+      const head = el("div", "sub-card-head");
+      const left = el("div");
+      left.appendChild(el("div", "sub-name", catName + " / " + sub.name));
+      left.appendChild(el("div", "sub-task", sub.task || "No task description registered"));
+      head.appendChild(left);
+
+      const isAB = sub.active_variant && sub.active_variant !== "primary";
+      const statusText = isAB ? ("A/B Active: " + sub.active_variant) : (sub.active_variant ? "Primary Active" : "Inactive");
+      head.appendChild(el("span", "pill " + (isAB ? "pill-ab" : "pill-primary"), statusText));
+      card.appendChild(head);
+
+      const variants = sub.variants || [];
+      if (variants.length === 0) {
+        card.appendChild(el("div", "empty-state", "No SKILL.md variants found in this subcategory."));
+        return card;
+      }
+      variants.forEach(v => card.appendChild(renderVariantRow(catName, sub.name, v)));
+      return card;
+    }
+
+    function renderVariantRow(catName, subName, v) {
+      const row = el("div", "row" + (v.active ? " is-active" : ""));
+      const main = el("div", "row-main");
+      const title = el("div", "row-title");
+      title.appendChild(el("span", "", v.name + (v.name !== v.folder ? " (" + v.folder + ")" : "")));
+      if (v.is_primary) {
+        title.appendChild(el("span", "pill pill-primary", "PRIMARY"));
+      } else {
+        title.appendChild(el("span", "pill " + (v.active ? "pill-ab" : "pill-tag"), v.active ? "ALT ACTIVE" : "ALTERNATIVE"));
+      }
+      main.appendChild(title);
+      main.appendChild(el("p", "row-desc", v.description || v.path));
+      if (v.is_primary && v.active) {
+        main.appendChild(el("div", "row-hint", "Active baseline - toggle an alternative ON to swap."));
+      }
+
+      const controls = el("div", "row-controls");
+      const previewBtn = el("button", "btn-sm", "Preview SKILL.md");
+      previewBtn.type = "button";
+      previewBtn.addEventListener("click", () => openFile(v.path));
+      controls.appendChild(previewBtn);
+
+      const lockedPrimary = v.is_primary && v.active;
+      const sw = makeSwitch(v.active, lockedPrimary, !v.is_primary, checked => {
+        const msg = checked
+          ? ("Activated " + v.folder + " for " + catName + "/" + subName)
+          : ("Reverted " + catName + "/" + subName + " to primary");
+        sendToggle(
+          { scope: "on-demand", category: catName, subcategory: subName, variant: v.folder, enabled: checked },
+          msg
+        );
+      });
+      if (lockedPrimary) {
+        sw.title = "Primary cannot be disabled directly; turn on an alternative to swap.";
+      }
+      controls.appendChild(sw);
+
+      row.appendChild(main);
+      row.appendChild(controls);
+      return row;
+    }
+
+    function makeSwitch(checked, disabled, isAlt, onChange) {
+      const label = el("label", "switch" + (isAlt ? " ab-switch" : ""));
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.checked = Boolean(checked);
+      input.disabled = Boolean(disabled);
+      input.addEventListener("change", () => onChange(input.checked));
+      label.appendChild(input);
+      label.appendChild(el("span", "slider"));
+      return label;
+    }
+
+    document.getElementById("view-manifest-btn").addEventListener("click", () => openFile("skills.json"));
+    document.getElementById("refresh-btn").addEventListener("click", () => loadState());
+    document.getElementById("close-drawer-btn").addEventListener("click", closeDrawer);
+    document.getElementById("drawer-backdrop").addEventListener("click", e => {
+      if (e.target.id === "drawer-backdrop") closeDrawer();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeDrawer();
+    });
+    document.getElementById("copy-path-btn").addEventListener("click", async () => {
+      if (!currentDrawerPath) return;
+      try {
+        await navigator.clipboard.writeText(currentDrawerPath);
+        showToast("Copied " + currentDrawerPath, false);
+      } catch (_) {
+        showToast("Path: " + currentDrawerPath, false);
+      }
+    });
+
+    loadState();
+  </script>
+</body>
+</html>

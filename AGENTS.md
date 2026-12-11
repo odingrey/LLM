@@ -1,0 +1,140 @@
+# AGENTS.md - LLM/
+
+Agents can rely on the AGENTS.md file in any given folder to learn about what that folder does plus what is below it.
+
+## Folder Overview
+
+Root LLM2 framework directory holding the hub skill, active manifest, skills tree, and mirrored human docs.
+
+## Subfolders
+
+- `docs/`: Mirrored human-readable documentation tree corresponding to framework source and skill files.
+- `docs/agents/`: Agent configuration documents and task trackers stored alongside mirrored documentation.
+- `docs/skills/`: Human-readable documentation mirroring the skills folder.
+- `docs/skills/coding/`: Human-readable documentation mirroring the skills/coding folder.
+- `docs/skills/coding/code-generation/`: Human-readable documentation mirroring the skills/coding/code-generation folder.
+- `docs/skills/coding/code-generation/primary/`: Human-readable documentation mirroring the skills/coding/code-generation/primary folder.
+- `docs/skills/coding/code-generation/primary/scripts/`: Human-readable documentation mirroring the skills/coding/code-generation/primary/scripts folder.
+- `docs/skills/coding/code-generation/primary/scripts/cmd/`: Human-readable documentation mirroring the skills/coding/code-generation/primary/scripts/cmd folder.
+- `docs/skills/coding/code-generation/primary/scripts/cmd/codelint/`: Human-readable documentation mirroring the skills/coding/code-generation/primary/scripts/cmd/codelint folder.
+- `docs/skills/coding/code-generation/primary/scripts/cmd/codelint/impl/`: Human-readable documentation mirroring the skills/coding/code-generation/primary/scripts/cmd/codelint/impl folder.
+- `docs/skills/coding/code-generation/primary/scripts/cmd/scaffoldpkg/`: Human-readable documentation mirroring the skills/coding/code-generation/primary/scripts/cmd/scaffoldpkg folder.
+- `docs/skills/coding/code-generation/primary/scripts/cmd/scaffoldpkg/impl/`: Human-readable documentation mirroring the skills/coding/code-generation/primary/scripts/cmd/scaffoldpkg/impl folder.
+- `docs/skills/coding/code-generation/primary/scripts/codelint/`: Human-readable documentation mirroring the skills/coding/code-generation/primary/scripts/codelint folder.
+- `docs/skills/coding/code-generation/primary/scripts/codelint/impl/`: Human-readable documentation mirroring the skills/coding/code-generation/primary/scripts/codelint/impl folder.
+- `docs/skills/coding/code-generation/primary/scripts/scaffoldpkg/`: Human-readable documentation mirroring the skills/coding/code-generation/primary/scripts/scaffoldpkg folder.
+- `docs/skills/coding/code-generation/primary/scripts/scaffoldpkg/impl/`: Human-readable documentation mirroring the skills/coding/code-generation/primary/scripts/scaffoldpkg/impl folder.
+- `docs/skills/coding/engineering-workflow/`: Human-readable documentation mirroring the skills/coding/engineering-workflow folder.
+- `docs/skills/coding/engineering-workflow/primary/`: Human-readable documentation mirroring the skills/coding/engineering-workflow/primary folder.
+- `docs/skills/coding/planning/`: Human-readable documentation mirroring the skills/coding/planning folder.
+- `docs/skills/coding/planning/primary/`: Human-readable documentation mirroring the skills/coding/planning/primary folder.
+- `docs/skills/meta/`: Human-readable documentation mirroring the skills/meta folder.
+- `docs/skills/meta/skill-management/`: Human-readable documentation mirroring the skills/meta/skill-management folder.
+- `docs/skills/meta/skill-management/primary/`: Human-readable documentation mirroring the skills/meta/skill-management/primary folder.
+- `docs/skills/meta/skill-management/primary/scripts/`: Human-readable documentation mirroring the skills/meta/skill-management/primary/scripts folder.
+- `docs/skills/meta/skill-management/primary/scripts/cmd/`: Human-readable documentation mirroring the skills/meta/skill-management/primary/scripts/cmd folder.
+- `docs/skills/meta/skill-management/primary/scripts/cmd/skillinstall/`: Human-readable documentation mirroring the skills/meta/skill-management/primary/scripts/cmd/skillinstall folder.
+- `docs/skills/meta/skill-management/primary/scripts/cmd/skillinstall/impl/`: Human-readable documentation mirroring the skills/meta/skill-management/primary/scripts/cmd/skillinstall/impl folder.
+- `docs/skills/meta/skill-management/primary/scripts/cmd/skillmgr/`: Human-readable documentation mirroring the skills/meta/skill-management/primary/scripts/cmd/skillmgr folder.
+- `docs/skills/meta/skill-management/primary/scripts/cmd/skillmgr/impl/`: Human-readable documentation mirroring the skills/meta/skill-management/primary/scripts/cmd/skillmgr/impl folder.
+- `docs/skills/meta/skill-management/primary/scripts/cmd/skillweb/`: Human-readable documentation mirroring the skills/meta/skill-management/primary/scripts/cmd/skillweb folder.
+- `docs/skills/meta/skill-management/primary/scripts/cmd/skillweb/impl/`: Human-readable documentation mirroring the skills/meta/skill-management/primary/scripts/cmd/skillweb/impl folder.
+- `docs/skills/meta/skill-management/primary/scripts/skillinstall/`: Human-readable documentation mirroring the skills/meta/skill-management/primary/scripts/skillinstall folder.
+- `docs/skills/meta/skill-management/primary/scripts/skillinstall/impl/`: Human-readable documentation mirroring the skills/meta/skill-management/primary/scripts/skillinstall/impl folder.
+- `docs/skills/meta/skill-management/primary/scripts/skillmgr/`: Human-readable documentation mirroring the skills/meta/skill-management/primary/scripts/skillmgr folder.
+- `docs/skills/meta/skill-management/primary/scripts/skillmgr/impl/`: Human-readable documentation mirroring the skills/meta/skill-management/primary/scripts/skillmgr/impl folder.
+- `docs/skills/meta/skill-management/primary/scripts/skillweb/`: Human-readable documentation mirroring the skills/meta/skill-management/primary/scripts/skillweb folder.
+- `docs/skills/meta/skill-management/primary/scripts/skillweb/impl/`: Human-readable documentation mirroring the skills/meta/skill-management/primary/scripts/skillweb/impl folder.
+- `docs/skills/meta/skill-writing/`: Human-readable documentation mirroring the skills/meta/skill-writing folder.
+- `docs/skills/meta/skill-writing/primary/`: Human-readable documentation mirroring the skills/meta/skill-writing/primary folder.
+- `docs/skills/meta/skill-writing/primary/scripts/`: Human-readable documentation mirroring the skills/meta/skill-writing/primary/scripts folder.
+- `docs/skills/meta/skill-writing/primary/scripts/agentstree/`: Human-readable documentation mirroring the skills/meta/skill-writing/primary/scripts/agentstree folder.
+- `docs/skills/meta/skill-writing/primary/scripts/agentstree/impl/`: Human-readable documentation mirroring the skills/meta/skill-writing/primary/scripts/agentstree/impl folder.
+- `docs/skills/meta/skill-writing/primary/scripts/cmd/`: Human-readable documentation mirroring the skills/meta/skill-writing/primary/scripts/cmd folder.
+- `docs/skills/meta/skill-writing/primary/scripts/cmd/agentstree/`: Human-readable documentation mirroring the skills/meta/skill-writing/primary/scripts/cmd/agentstree folder.
+- `docs/skills/meta/skill-writing/primary/scripts/cmd/agentstree/impl/`: Human-readable documentation mirroring the skills/meta/skill-writing/primary/scripts/cmd/agentstree/impl folder.
+- `docs/skills/meta/skill-writing/primary/scripts/cmd/skillaudit/`: Human-readable documentation mirroring the skills/meta/skill-writing/primary/scripts/cmd/skillaudit folder.
+- `docs/skills/meta/skill-writing/primary/scripts/cmd/skillaudit/impl/`: Human-readable documentation mirroring the skills/meta/skill-writing/primary/scripts/cmd/skillaudit/impl folder.
+- `docs/skills/meta/skill-writing/primary/scripts/cmd/skillinit/`: Human-readable documentation mirroring the skills/meta/skill-writing/primary/scripts/cmd/skillinit folder.
+- `docs/skills/meta/skill-writing/primary/scripts/cmd/skillinit/impl/`: Human-readable documentation mirroring the skills/meta/skill-writing/primary/scripts/cmd/skillinit/impl folder.
+- `docs/skills/meta/skill-writing/primary/scripts/skillaudit/`: Human-readable documentation mirroring the skills/meta/skill-writing/primary/scripts/skillaudit folder.
+- `docs/skills/meta/skill-writing/primary/scripts/skillaudit/impl/`: Human-readable documentation mirroring the skills/meta/skill-writing/primary/scripts/skillaudit/impl folder.
+- `docs/skills/meta/skill-writing/primary/scripts/skillinit/`: Human-readable documentation mirroring the skills/meta/skill-writing/primary/scripts/skillinit folder.
+- `docs/skills/meta/skill-writing/primary/scripts/skillinit/impl/`: Human-readable documentation mirroring the skills/meta/skill-writing/primary/scripts/skillinit/impl folder.
+- `docs/skills/writing/`: Human-readable documentation mirroring the skills/writing folder.
+- `docs/skills/writing/documentation/`: Human-readable documentation mirroring the skills/writing/documentation folder.
+- `docs/skills/writing/documentation/primary/`: Human-readable documentation mirroring the skills/writing/documentation/primary folder.
+- `docs/skills/writing/documentation/primary/scripts/`: Human-readable documentation mirroring the skills/writing/documentation/primary/scripts folder.
+- `docs/skills/writing/documentation/primary/scripts/cmd/`: Human-readable documentation mirroring the skills/writing/documentation/primary/scripts/cmd folder.
+- `docs/skills/writing/documentation/primary/scripts/cmd/docsync/`: Human-readable documentation mirroring the skills/writing/documentation/primary/scripts/cmd/docsync folder.
+- `docs/skills/writing/documentation/primary/scripts/cmd/docsync/impl/`: Human-readable documentation mirroring the skills/writing/documentation/primary/scripts/cmd/docsync/impl folder.
+- `docs/skills/writing/documentation/primary/scripts/cmd/extractapi/`: Human-readable documentation mirroring the skills/writing/documentation/primary/scripts/cmd/extractapi folder.
+- `docs/skills/writing/documentation/primary/scripts/cmd/extractapi/impl/`: Human-readable documentation mirroring the skills/writing/documentation/primary/scripts/cmd/extractapi/impl folder.
+- `docs/skills/writing/documentation/primary/scripts/docsync/`: Human-readable documentation mirroring the skills/writing/documentation/primary/scripts/docsync folder.
+- `docs/skills/writing/documentation/primary/scripts/docsync/impl/`: Human-readable documentation mirroring the skills/writing/documentation/primary/scripts/docsync/impl folder.
+- `docs/skills/writing/documentation/primary/scripts/extractapi/`: Human-readable documentation mirroring the skills/writing/documentation/primary/scripts/extractapi folder.
+- `docs/skills/writing/documentation/primary/scripts/extractapi/impl/`: Human-readable documentation mirroring the skills/writing/documentation/primary/scripts/extractapi/impl folder.
+- `skills/`: Root directory containing always-on and on-demand agent skills.
+- `skills/coding/`: On-demand skill category for software planning, engineering workflows, and code generation.
+- `skills/coding/code-generation/`: Subcategory for Go code generation, scaffolding, and structural linting skills.
+- `skills/coding/code-generation/primary/`: Primary baseline skill variant for coding/code-generation.
+- `skills/coding/code-generation/primary/scripts/`: Go automation scripts and packages for factual processing and validation.
+- `skills/coding/code-generation/primary/scripts/cmd/`: Command-line entrypoints for pipeable Go scripts.
+- `skills/coding/code-generation/primary/scripts/cmd/codelint/`: CLI entrypoint package for the codelint command.
+- `skills/coding/code-generation/primary/scripts/cmd/codelint/impl/`: Concrete implementation and unit tests for the codelint package.
+- `skills/coding/code-generation/primary/scripts/cmd/scaffoldpkg/`: CLI entrypoint package for the scaffoldpkg command.
+- `skills/coding/code-generation/primary/scripts/cmd/scaffoldpkg/impl/`: Concrete implementation and unit tests for the scaffoldpkg package.
+- `skills/coding/code-generation/primary/scripts/codelint/`: Public API package for codelint.
+- `skills/coding/code-generation/primary/scripts/codelint/impl/`: Concrete implementation and unit tests for the codelint package.
+- `skills/coding/code-generation/primary/scripts/scaffoldpkg/`: Public API package for scaffoldpkg.
+- `skills/coding/code-generation/primary/scripts/scaffoldpkg/impl/`: Concrete implementation and unit tests for the scaffoldpkg package.
+- `skills/coding/engineering-workflow/`: Subcategory for plan execution, Git branching, TDD, and code review workflow skills.
+- `skills/coding/engineering-workflow/primary/`: Primary baseline skill variant for coding/engineering-workflow.
+- `skills/coding/planning/`: Subcategory for architecture design, project phasing, and specification planning skills.
+- `skills/coding/planning/primary/`: Primary baseline skill variant for coding/planning.
+- `skills/meta/`: On-demand skill category for authoring, auditing, and managing framework skills.
+- `skills/meta/skill-management/`: Subcategory for toggling active skills, promoting alternatives, and running the skill dashboard.
+- `skills/meta/skill-management/primary/`: Primary baseline skill variant for meta/skill-management.
+- `skills/meta/skill-management/primary/scripts/`: Go automation scripts and packages for factual processing and validation.
+- `skills/meta/skill-management/primary/scripts/cmd/`: Command-line entrypoints for pipeable Go scripts.
+- `skills/meta/skill-management/primary/scripts/cmd/skillinstall/`: CLI entrypoint package for the skillinstall command.
+- `skills/meta/skill-management/primary/scripts/cmd/skillinstall/impl/`: Concrete implementation and unit tests for the skillinstall package.
+- `skills/meta/skill-management/primary/scripts/cmd/skillmgr/`: CLI entrypoint package for the skillmgr command.
+- `skills/meta/skill-management/primary/scripts/cmd/skillmgr/impl/`: Concrete implementation and unit tests for the skillmgr package.
+- `skills/meta/skill-management/primary/scripts/cmd/skillweb/`: CLI entrypoint package for the skillweb command.
+- `skills/meta/skill-management/primary/scripts/cmd/skillweb/impl/`: Concrete implementation and unit tests for the skillweb package.
+- `skills/meta/skill-management/primary/scripts/skillinstall/`: Public API package for skillinstall.
+- `skills/meta/skill-management/primary/scripts/skillinstall/impl/`: Concrete implementation and unit tests for the skillinstall package.
+- `skills/meta/skill-management/primary/scripts/skillmgr/`: Public API package for skillmgr.
+- `skills/meta/skill-management/primary/scripts/skillmgr/impl/`: Concrete implementation and unit tests for the skillmgr package.
+- `skills/meta/skill-management/primary/scripts/skillweb/`: Public API package for skillweb.
+- `skills/meta/skill-management/primary/scripts/skillweb/impl/`: Concrete implementation and unit tests for the skillweb package.
+- `skills/meta/skill-writing/`: Subcategory for creating, scaffolding, and auditing LLM2 skills.
+- `skills/meta/skill-writing/primary/`: Primary baseline skill variant for meta/skill-writing.
+- `skills/meta/skill-writing/primary/scripts/`: Go automation scripts and packages for factual processing and validation.
+- `skills/meta/skill-writing/primary/scripts/agentstree/`: Public API package for agentstree.
+- `skills/meta/skill-writing/primary/scripts/agentstree/impl/`: Concrete implementation and unit tests for the agentstree package.
+- `skills/meta/skill-writing/primary/scripts/cmd/`: Command-line entrypoints for pipeable Go scripts.
+- `skills/meta/skill-writing/primary/scripts/cmd/agentstree/`: CLI entrypoint package for the agentstree command.
+- `skills/meta/skill-writing/primary/scripts/cmd/agentstree/impl/`: Concrete implementation and unit tests for the agentstree package.
+- `skills/meta/skill-writing/primary/scripts/cmd/skillaudit/`: CLI entrypoint package for the skillaudit command.
+- `skills/meta/skill-writing/primary/scripts/cmd/skillaudit/impl/`: Concrete implementation and unit tests for the skillaudit package.
+- `skills/meta/skill-writing/primary/scripts/cmd/skillinit/`: CLI entrypoint package for the skillinit command.
+- `skills/meta/skill-writing/primary/scripts/cmd/skillinit/impl/`: Concrete implementation and unit tests for the skillinit package.
+- `skills/meta/skill-writing/primary/scripts/skillaudit/`: Public API package for skillaudit.
+- `skills/meta/skill-writing/primary/scripts/skillaudit/impl/`: Concrete implementation and unit tests for the skillaudit package.
+- `skills/meta/skill-writing/primary/scripts/skillinit/`: Public API package for skillinit.
+- `skills/meta/skill-writing/primary/scripts/skillinit/impl/`: Concrete implementation and unit tests for the skillinit package.
+- `skills/writing/`: On-demand skill category for human-readable documentation and prose skills.
+- `skills/writing/documentation/`: Subcategory for human-readable documentation, API extraction, and mirrored docs skills.
+- `skills/writing/documentation/primary/`: Primary baseline skill variant for writing/documentation.
+- `skills/writing/documentation/primary/scripts/`: Go automation scripts and packages for factual processing and validation.
+- `skills/writing/documentation/primary/scripts/cmd/`: Command-line entrypoints for pipeable Go scripts.
+- `skills/writing/documentation/primary/scripts/cmd/docsync/`: CLI entrypoint package for the docsync command.
+- `skills/writing/documentation/primary/scripts/cmd/docsync/impl/`: Concrete implementation and unit tests for the docsync package.
+- `skills/writing/documentation/primary/scripts/cmd/extractapi/`: CLI entrypoint package for the extractapi command.
+- `skills/writing/documentation/primary/scripts/cmd/extractapi/impl/`: Concrete implementation and unit tests for the extractapi package.
+- `skills/writing/documentation/primary/scripts/docsync/`: Public API package for docsync.
+- `skills/writing/documentation/primary/scripts/docsync/impl/`: Concrete implementation and unit tests for the docsync package.
+- `skills/writing/documentation/primary/scripts/extractapi/`: Public API package for extractapi.
+- `skills/writing/documentation/primary/scripts/extractapi/impl/`: Concrete implementation and unit tests for the extractapi package.
